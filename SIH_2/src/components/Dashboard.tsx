@@ -62,8 +62,8 @@ const Dashboard: React.FC = () => {
     : 0;
 
   return (
-    <Box>
-      <Box display="flex" justifyContent="space-between" alignItems="center" mb={3}>
+    <Box className="dashboard-content scrollable-container">
+      <Box display="flex" justifyContent="space-between" alignItems="center" mb={3} className="sticky-header">
         <Typography variant="h4" gutterBottom>
           Sustainability Dashboard
         </Typography>
@@ -73,7 +73,7 @@ const Dashboard: React.FC = () => {
       </Box>
 
       {currentAnalysis && (
-        <Paper elevation={2} sx={{ p: 3, mb: 3, bgcolor: 'primary.50' }}>
+        <Paper elevation={2} sx={{ p: 3, mb: 3, bgcolor: 'primary.50' }} className="scroll-into-view">
           <Typography variant="h6" gutterBottom>
             Current Analysis: {currentAnalysis.projectName || 'Active Project'}
           </Typography>
@@ -134,11 +134,11 @@ const Dashboard: React.FC = () => {
       </Box>
 
       {/* Analytics Charts Section */}
-      <Box display="flex" gap={3} mb={4} flexWrap="wrap">
+      <Box className="charts-container scrollable-container" display="flex" gap={3} mb={4} flexWrap="wrap">
         {/* Circularity Index Trend Chart */}
-        <Box flex="1" minWidth="500px">
+        <Box flex="1" minWidth="500px" className="scroll-into-view">
           <Card elevation={2}>
-            <CardContent>
+            <CardContent className="card-content-scrollable">
               <Box display="flex" alignItems="center" mb={2}>
                 <TrendingUp sx={{ mr: 1 }} />
                 <Typography variant="h6">Circularity Index Trend</Typography>

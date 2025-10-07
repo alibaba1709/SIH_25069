@@ -65,13 +65,13 @@ const Settings: React.FC = () => {
   };
 
   return (
-    <Box>
-      <Typography variant="h4" gutterBottom>
+    <Box className="settings-scrollable scrollable-container">
+      <Typography variant="h4" gutterBottom className="sticky-header">
         Settings
       </Typography>
 
       {/* General Settings */}
-      <Card elevation={2} sx={{ mb: 3 }}>
+      <Card elevation={2} sx={{ mb: 3 }} className="scroll-into-view">
         <CardContent>
           <Typography variant="h6" gutterBottom>
             General Settings

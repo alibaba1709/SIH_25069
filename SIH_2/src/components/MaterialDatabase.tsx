@@ -187,8 +187,8 @@ const MaterialDatabase: React.FC = () => {
   };
 
   return (
-    <Box>
-      <Box display="flex" justifyContent="space-between" alignItems="center" mb={3}>
+    <Box className="scrollable-container material-database-container">
+      <Box display="flex" justifyContent="space-between" alignItems="center" mb={3} className="sticky-header">
         <Typography variant="h4">
           Material Database & Analytics
         </Typography>
@@ -202,7 +202,7 @@ const MaterialDatabase: React.FC = () => {
       </Box>
 
       {/* Tab Navigation */}
-      <Paper sx={{ mb: 3 }}>
+      <Paper sx={{ mb: 3 }} className="scroll-into-view">
         <Tabs 
           value={currentTab} 
           onChange={(_, newValue) => setCurrentTab(newValue)}
@@ -221,8 +221,8 @@ const MaterialDatabase: React.FC = () => {
             <Typography variant="h6" gutterBottom>
               Material Properties & Environmental Data
             </Typography>
-            <TableContainer component={Paper}>
-              <Table>
+            <TableContainer component={Paper} className="material-table-container momentum-scroll">
+              <Table stickyHeader>
                 <TableHead>
                   <TableRow>
                     <TableCell>Material</TableCell>

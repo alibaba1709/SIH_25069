@@ -23,6 +23,9 @@ import MaterialDatabase from './components/MaterialDatabase';
 import Reports from './components/Reports';
 import Settings from './components/Settings';
 
+// Enhanced scrolling styles
+import './styles/scrolling.css';
+
 const theme = createTheme({
   palette: {
     primary: {
@@ -60,6 +63,7 @@ function TabPanel(props: TabPanelProps) {
       hidden={value !== index}
       id={`simple-tabpanel-${index}`}
       aria-labelledby={`simple-tab-${index}`}
+      className="tab-content-scrollable momentum-scroll"
       style={{
         height: '100%',
         display: value === index ? 'flex' : 'none',
@@ -73,7 +77,7 @@ function TabPanel(props: TabPanelProps) {
           height: '100%',
           overflow: 'auto',
           flex: 1
-        }}>
+        }} className="scroll-into-view">
           {children}
         </Box>
       )}

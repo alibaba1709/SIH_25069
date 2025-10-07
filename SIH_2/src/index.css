@@ -10,10 +10,11 @@ html, body {
   width: 100%;
   margin: 0;
   padding: 0;
-  overflow: hidden;
+  overflow: auto; /* Changed from hidden to auto for better scrolling */
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
+  scroll-behavior: smooth; /* Enhanced smooth scrolling */
 }
 
 #root {

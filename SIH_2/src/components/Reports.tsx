@@ -42,12 +42,12 @@ const Reports: React.FC = () => {
   };
 
   return (
-    <Box>
-      <Typography variant="h4" gutterBottom>
+    <Box className="reports-scrollable scrollable-container">
+      <Typography variant="h4" gutterBottom className="sticky-header">
         Reports & Analytics
       </Typography>
 
-      <Card elevation={2}>
+      <Card elevation={2} className="scroll-into-view">
         <CardContent>
           <Box display="flex" justifyContent="space-between" alignItems="center" mb={2}>
             <Typography variant="h6">

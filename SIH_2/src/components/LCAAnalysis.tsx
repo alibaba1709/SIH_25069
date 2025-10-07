@@ -461,8 +461,8 @@ const LCAAnalysis: React.FC = () => {
   };
 
   return (
-    <Box sx={{ width: '100%', height: '100%', p: 2 }}>
-      <Typography variant="h4" gutterBottom fontWeight="bold" color="primary">
+    <Box className="scrollable-container form-container-scrollable" sx={{ width: '100%', height: '100%', p: 2 }}>
+      <Typography variant="h4" gutterBottom fontWeight="bold" color="primary" className="sticky-header">
         LCA Analysis Tool
       </Typography>
       <Typography variant="body1" color="text.secondary" mb={3}>
@@ -471,7 +471,7 @@ const LCAAnalysis: React.FC = () => {
 
       <Box display="flex" gap={3} sx={{ height: 'calc(100vh - 200px)' }}>
         {/* Configuration Panel */}
-        <Box flex={1} sx={{ overflow: 'auto' }}>
+        <Box flex={1} className="momentum-scroll" sx={{ overflow: 'auto' }}>
           <Card sx={{ height: 'fit-content' }}>
             <CardContent>
               <Box display="flex" justifyContent="space-between" alignItems="center" mb={2}>
