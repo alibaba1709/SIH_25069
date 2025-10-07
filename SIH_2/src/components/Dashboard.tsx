@@ -43,6 +43,7 @@ import {
   AreaChart,
 } from 'recharts';
 import { useAppContext } from '../context/AppContext';
+import { ScrollToTop } from './ScrollUtils';
 
 const Dashboard: React.FC = () => {
   const { currentAnalysis, analysisHistory, materials, reports } = useAppContext();
@@ -62,83 +63,125 @@ const Dashboard: React.FC = () => {
     : 0;
 
   return (
-    <Box className="dashboard-content scrollable-container">
-      <Box display="flex" justifyContent="space-between" alignItems="center" mb={3} className="sticky-header">
-        <Typography variant="h4" gutterBottom>
+    <Box 
+      className="dashboard-main-container full-height momentum-scroll" 
+      sx={{ 
+        height: '100vh',
+        display: 'flex', 
+        flexDirection: 'column',
+        overflow: 'hidden',
+        position: 'relative'
+      }}
+    >
+      <Box 
+        display="flex" 
+        justifyContent="space-between" 
+        alignItems="center" 
+        className="dashboard-sticky-header" 
+        sx={{ 
+          flexShrink: 0, 
+          p: 2, 
+          backgroundColor: 'white',
+          borderBottom: '1px solid #e0e0e0',
+          zIndex: 100
+        }}
+      >
+        <Typography variant="h4" gutterBottom sx={{ m: 0 }}>
           Sustainability Dashboard
         </Typography>
         <IconButton color="primary">
           <Refresh />
         </IconButton>
       </Box>
+      
+      <Box 
+        className="dashboard-scrollable-content"
+        sx={{
+          flex: 1,
+          overflow: 'auto',
+          padding: '16px',
+          scrollBehavior: 'smooth',
+          '&::-webkit-scrollbar': {
+            width: '8px',
+          },
+          '&::-webkit-scrollbar-track': {
+            background: '#f1f1f1',
+            borderRadius: '10px',
+          },
+          '&::-webkit-scrollbar-thumb': {
+            background: 'linear-gradient(45deg, #4caf50, #66bb6a)',
+            borderRadius: '10px',
+          },
+        }}
+      >
 
-      {currentAnalysis && (
-        <Paper elevation={2} sx={{ p: 3, mb: 3, bgcolor: 'primary.50' }} className="scroll-into-view">
-          <Typography variant="h6" gutterBottom>
-            Current Analysis: {currentAnalysis.projectName || 'Active Project'}
-          </Typography>
-          <Box display="flex" alignItems="center" gap={3} flexWrap="wrap">
-            <Box textAlign="center">
-              <Typography variant="h3" color="primary">
-                {currentAnalysis.circularityMetrics.circularityIndex.toFixed(1)}%
-              </Typography>
-              <Typography variant="body2" color="textSecondary">
-                Circularity Index
-              </Typography>
+        {currentAnalysis && (
+          <Paper elevation={2} sx={{ p: 3, mb: 3, bgcolor: 'primary.50' }} className="scroll-into-view">
+            <Typography variant="h6" gutterBottom>
+              Current Analysis: {currentAnalysis.projectName || 'Active Project'}
+            </Typography>
+            <Box display="flex" alignItems="center" gap={3} flexWrap="wrap">
+              <Box textAlign="center">
+                <Typography variant="h3" color="primary">
+                  {currentAnalysis.circularityMetrics.circularityIndex.toFixed(1)}%
+                </Typography>
+                <Typography variant="body2" color="textSecondary">
+                  Circularity Index
+                </Typography>
+              </Box>
             </Box>
+          </Paper>
+        )}
+
+        <Box display="flex" gap={2} mb={4} flexWrap="wrap" className="stats-cards-container">
+          <Box flex="1" minWidth="250px">
+            <Card elevation={3} className="stat-card">
+              <CardContent>
+                <Typography color="textSecondary" gutterBottom variant="body2">
+                  Total Analyses
+                </Typography>
+                <Typography variant="h4">{totalAnalyses}</Typography>
+              </CardContent>
+            </Card>
           </Box>
-        </Paper>
-      )}
+          <Box flex="1" minWidth="250px">
+            <Card elevation={3} className="stat-card">
+              <CardContent>
+                <Typography color="textSecondary" gutterBottom variant="body2">
+                  Avg Circularity Index
+                </Typography>
+                <Typography variant="h4">{avgCircularityIndex.toFixed(1)}%</Typography>
+              </CardContent>
+            </Card>
+          </Box>
+          <Box flex="1" minWidth="250px">
+            <Card elevation={3} className="stat-card">
+              <CardContent>
+                <Typography color="textSecondary" gutterBottom variant="body2">
+                  Carbon Impact
+                </Typography>
+                <Typography variant="h4">{avgCarbonReduction.toFixed(1)} kg CO</Typography>
+              </CardContent>
+            </Card>
+          </Box>
+          <Box flex="1" minWidth="250px">
+            <Card elevation={3} className="stat-card">
+              <CardContent>
+                <Typography color="textSecondary" gutterBottom variant="body2">
+                  Sustainability Score
+                </Typography>
+                <Typography variant="h4">{avgSustainabilityScore.toFixed(1)}/10</Typography>
+              </CardContent>
+            </Card>
+          </Box>
+        </Box>
 
-      <Box display="flex" gap={2} mb={4} flexWrap="wrap">
-        <Box flex="1" minWidth="250px">
-          <Card elevation={3}>
-            <CardContent>
-              <Typography color="textSecondary" gutterBottom variant="body2">
-                Total Analyses
-              </Typography>
-              <Typography variant="h4">{totalAnalyses}</Typography>
-            </CardContent>
-          </Card>
-        </Box>
-        <Box flex="1" minWidth="250px">
-          <Card elevation={3}>
-            <CardContent>
-              <Typography color="textSecondary" gutterBottom variant="body2">
-                Avg Circularity Index
-              </Typography>
-              <Typography variant="h4">{avgCircularityIndex.toFixed(1)}%</Typography>
-            </CardContent>
-          </Card>
-        </Box>
-        <Box flex="1" minWidth="250px">
-          <Card elevation={3}>
-            <CardContent>
-              <Typography color="textSecondary" gutterBottom variant="body2">
-                Carbon Impact
-              </Typography>
-              <Typography variant="h4">{avgCarbonReduction.toFixed(1)} kg CO</Typography>
-            </CardContent>
-          </Card>
-        </Box>
-        <Box flex="1" minWidth="250px">
-          <Card elevation={3}>
-            <CardContent>
-              <Typography color="textSecondary" gutterBottom variant="body2">
-                Sustainability Score
-              </Typography>
-              <Typography variant="h4">{avgSustainabilityScore.toFixed(1)}/10</Typography>
-            </CardContent>
-          </Card>
-        </Box>
-      </Box>
-
-      {/* Analytics Charts Section */}
-      <Box className="charts-container scrollable-container" display="flex" gap={3} mb={4} flexWrap="wrap">
-        {/* Circularity Index Trend Chart */}
-        <Box flex="1" minWidth="500px" className="scroll-into-view">
-          <Card elevation={2}>
-            <CardContent className="card-content-scrollable">
+        {/* Analytics Charts Section */}
+        <Box className="charts-container" display="flex" gap={3} mb={4} flexWrap="wrap">
+          {/* Circularity Index Trend Chart */}
+          <Box flex="1" minWidth="500px" className="scroll-into-view chart-card-container">
+            <Card elevation={2} className="chart-card">
+              <CardContent className="chart-card-content">
               <Box display="flex" alignItems="center" mb={2}>
                 <TrendingUp sx={{ mr: 1 }} />
                 <Typography variant="h6">Circularity Index Trend</Typography>
@@ -315,66 +358,70 @@ const Dashboard: React.FC = () => {
           </Card>
         </Box>
 
-        <Box flex="1" minWidth="400px">
-          <Card elevation={2}>
-            <CardContent>
-              <Typography variant="h6" gutterBottom>
-                Performance Overview
-              </Typography>
-              <Box mb={3}>
-                <Box display="flex" justifyContent="space-between" mb={1}>
-                  <Typography variant="body2">Material Database</Typography>
-                  <Typography variant="body2">{materials.length} materials</Typography>
+          <Box flex="1" minWidth="400px" className="chart-card-container">
+            <Card elevation={2} className="chart-card">
+              <CardContent className="chart-card-content">
+                <Typography variant="h6" gutterBottom>
+                  Performance Overview
+                </Typography>
+                <Box mb={3}>
+                  <Box display="flex" justifyContent="space-between" mb={1}>
+                    <Typography variant="body2">Material Database</Typography>
+                    <Typography variant="body2">{materials.length} materials</Typography>
+                  </Box>
+                  <LinearProgress
+                    variant="determinate"
+                    value={Math.min((materials.length / 10) * 100, 100)}
+                    sx={{ height: 8, borderRadius: 4 }}
+                  />
                 </Box>
-                <LinearProgress
-                  variant="determinate"
-                  value={Math.min((materials.length / 10) * 100, 100)}
-                  sx={{ height: 8, borderRadius: 4 }}
-                />
-              </Box>
 
-              <Box mb={3}>
-                <Box display="flex" justifyContent="space-between" mb={1}>
-                  <Typography variant="body2">Completed Reports</Typography>
-                  <Typography variant="body2">{completedReports}/{reports.length}</Typography>
+                <Box mb={3}>
+                  <Box display="flex" justifyContent="space-between" mb={1}>
+                    <Typography variant="body2">Completed Reports</Typography>
+                    <Typography variant="body2">{completedReports}/{reports.length}</Typography>
+                  </Box>
+                  <LinearProgress
+                    variant="determinate"
+                    value={reports.length > 0 ? (completedReports / reports.length) * 100 : 0}
+                    sx={{ height: 8, borderRadius: 4 }}
+                    color="success"
+                  />
                 </Box>
-                <LinearProgress
-                  variant="determinate"
-                  value={reports.length > 0 ? (completedReports / reports.length) * 100 : 0}
-                  sx={{ height: 8, borderRadius: 4 }}
-                  color="success"
-                />
-              </Box>
 
-              <Box mb={3}>
-                <Box display="flex" justifyContent="space-between" mb={1}>
-                  <Typography variant="body2">Average MCI Score</Typography>
-                  <Typography variant="body2">{avgCircularityIndex.toFixed(1)}%</Typography>
+                <Box mb={3}>
+                  <Box display="flex" justifyContent="space-between" mb={1}>
+                    <Typography variant="body2">Average MCI Score</Typography>
+                    <Typography variant="body2">{avgCircularityIndex.toFixed(1)}%</Typography>
+                  </Box>
+                  <LinearProgress
+                    variant="determinate"
+                    value={avgCircularityIndex}
+                    sx={{ height: 8, borderRadius: 4 }}
+                    color="warning"
+                  />
                 </Box>
-                <LinearProgress
-                  variant="determinate"
-                  value={avgCircularityIndex}
-                  sx={{ height: 8, borderRadius: 4 }}
-                  color="warning"
-                />
-              </Box>
 
-              {currentAnalysis && currentAnalysis.recommendations.length > 0 && (
-                <Box>
-                  <Typography variant="body2" fontWeight="bold" mb={1}>
-                    Current Recommendations:
-                  </Typography>
-                  {currentAnalysis.recommendations.slice(0, 3).map((rec, index) => (
-                    <Typography key={index} variant="body2" color="textSecondary" mb={0.5}>
-                       {rec}
+                {currentAnalysis && currentAnalysis.recommendations.length > 0 && (
+                  <Box>
+                    <Typography variant="body2" fontWeight="bold" mb={1}>
+                      Current Recommendations:
                     </Typography>
-                  ))}
-                </Box>
-              )}
-            </CardContent>
-          </Card>
+                    {currentAnalysis.recommendations.slice(0, 3).map((rec, index) => (
+                      <Typography key={index} variant="body2" color="textSecondary" mb={0.5}>
+                         {rec}
+                      </Typography>
+                    ))}
+                  </Box>
+                )}
+              </CardContent>
+            </Card>
+          </Box>
         </Box>
       </Box>
+      
+      {/* Scroll utilities */}
+      <ScrollToTop />
     </Box>
   );
 };

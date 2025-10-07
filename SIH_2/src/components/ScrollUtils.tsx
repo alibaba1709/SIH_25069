@@ -10,17 +10,14 @@ export const ScrollToTop: React.FC<ScrollToTopProps> = ({ window }) => {
   const trigger = useScrollTrigger({
     target: window ? window() : undefined,
     disableHysteresis: true,
-    threshold: 100,
+    threshold: 300,
   });
 
-  const handleClick = (event: React.MouseEvent<HTMLDivElement>) => {
-    const anchor = ((event.target as HTMLDivElement).ownerDocument || document).querySelector(
-      '#back-to-top-anchor',
-    );
-
-    if (anchor) {
-      anchor.scrollIntoView({
-        block: 'center',
+  const handleClick = () => {
+    const targetWindow = window ? window() : globalThis.window;
+    if (targetWindow) {
+      targetWindow.scrollTo({
+        top: 0,
         behavior: 'smooth',
       });
     }
@@ -28,15 +25,28 @@ export const ScrollToTop: React.FC<ScrollToTopProps> = ({ window }) => {
 
   return (
     <Zoom in={trigger}>
-      <Box
+      <Fab
         onClick={handleClick}
-        role="presentation"
-        sx={{ position: 'fixed', bottom: 16, right: 16, zIndex: 1000 }}
+        className="scroll-to-top visible"
+        size="medium"
+        sx={{
+          position: 'fixed',
+          bottom: 24,
+          right: 24,
+          bgcolor: 'primary.main',
+          color: 'white',
+          boxShadow: '0 4px 12px rgba(76, 175, 80, 0.3)',
+          '&:hover': {
+            bgcolor: 'primary.dark',
+            transform: 'translateY(-2px)',
+            boxShadow: '0 6px 16px rgba(76, 175, 80, 0.4)',
+          },
+          transition: 'all 0.3s ease',
+          zIndex: 1000,
+        }}
       >
-        <Fab color="primary" size="small" aria-label="scroll back to top">
-          <KeyboardArrowUp />
-        </Fab>
-      </Box>
+        <KeyboardArrowUp />
+      </Fab>
     </Zoom>
   );
 };
